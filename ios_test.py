@@ -92,3 +92,5 @@ for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layo
 # rerun on the final build
 
 # retest: refined ship
+
+# rerun: no runner
