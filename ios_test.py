@@ -61,7 +61,12 @@ def lift():
 def find():
     tap('#zoom'); z=q("document.querySelector('#zoom').textContent"); typ('#find','9001',True); return [z,q("location.hash")]
 def three():
-    req('POST',S+'/url',{'url':BASE+'#deck-3d'}); time.sleep(5); shot('10_deck3d'); return q("document.querySelector('#three').width>0")
+    req('POST',S+'/url',{'url':BASE+'#deck-3d'}); time.sleep(5); shot('10_deck3d')
+    out=[q("document.querySelector('#three').width>0"), q("document.querySelectorAll('.hot button').length")]
+    for n,code in [('10b_myroom',"[...document.querySelectorAll('.spots button')].find(b=>b.textContent==='我的房間').click()"),('10c_cut11',"document.querySelector('#dk [data-d=\\\"11\\\"]').click()"),('10d_cut6',"document.querySelector('#dk [data-d=\\\"6\\\"]').click()")]:
+        js(code+";document.querySelector('.sea3d').scrollIntoView()"); time.sleep(5); shot(n)
+    out.append(q("[!document.querySelector('[data-cam=whole]').hidden, document.querySelector('#info h3').textContent]"))
+    js("document.querySelector('[data-cam=whole]').click(); window.scrollTo(0,0)"); time.sleep(1); return out
 def lst():
     tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('11_list'); return q("document.querySelectorAll('#ls .card').length")
 def white():
