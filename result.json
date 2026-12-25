@@ -1,20 +1,20 @@
 {
  "device": "iPhone 17 Pro",
  "ios": "26.2",
- "home": "a",
+ "home": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
  "cabin": [
   "#cabin-11057",
   "[\"11057\"]",
   "\n11 樓 船頭段\n船頭\n船尾\n11057　Fantastica 陽台房\n樓層\n"
  ],
  "white": "b",
- "deck": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: null is not an object (evaluating 'document.querySelector('#zoom').textContent')\",\"stacktrace\":\"\"}}",
+ "deck": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
  "three": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
  "list": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "guide": "自費項目價目｜MSC榮耀號攻略・嘉宸旅遊",
- "calc": "郵輪服務費\tUSD 180\n合計\tUSD 180（約 NT$5,760）\n另有日本出境稅 ¥3,000／人（停靠日本航次）。\n",
- "check": "{\"護照效期自登船日起至少 6 個月\":true}",
- "more": true,
+ "guide": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
+ "calc": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
+ "check": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
+ "more": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
  "cache": "sw",
  "errors": []
 }
