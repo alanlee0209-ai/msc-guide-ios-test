@@ -88,3 +88,5 @@ for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layo
     step(n,f)
 
 # rerun: previous job was not picked up by a runner
+
+# rerun on the final build
