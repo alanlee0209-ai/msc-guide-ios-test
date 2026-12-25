@@ -36,30 +36,39 @@ def step(name,fn):
     json.dump(R,open('result.json','w'),ensure_ascii=False,indent=1)
 def home():
     req('POST',S+'/url',{'url':BASE}); time.sleep(10); js("localStorage.clear();location.reload()"); time.sleep(8)
-    js("window.__e=[];addEventListener('error',e=>__e.push(e.message))"); shot('01_first_white')
-    tap('.themes button[data-t="a"]'); top(); shot('02_home_night'); return q("document.documentElement.dataset.theme")
+    js("window.__e=[];addEventListener('error',e=>__e.push(e.message))"); shot('01_home_first'); return q("[document.documentElement.dataset.theme,!!document.querySelector('#lift')]")
+def keypad():
+    tap('a.keycard'); shot('02_keypad')
+    for k in '11057': tap('.pad [data-n="%s"]'%k,0.5)
+    time.sleep(2); top(); shot('03_home_room'); return q("[location.hash,localStorage.getItem('bl_room')]")
+def eat():
+    tap('a[href="#want-eat"]'); shot('04_eat'); n=q("document.querySelectorAll('.spot').length"); tap('.spot',3); shot('05_route'); return [n,q("[...document.querySelectorAll('.step b')].map(e=>e.textContent)")]
+def back():
+    tap('#back2'); tap('a[href="#go-room"]',3); shot('06_route_room'); return q("document.querySelector('h1.ask').textContent")
 def cabin():
-    typ('#hs','11057',True); time.sleep(1); top(); shot('03_cabin_night'); tap('#fv'); return [q("location.hash"),q("localStorage.getItem('bl_fav')"),q("document.querySelector('#res').innerText.slice(0,40)")]
-def white():
-    tap('#theme'); top(); shot('04_cabin_white'); return q("document.documentElement.dataset.theme")
-def deck():
-    tap('#tabs a[href="#deck"]'); shot('05_deck2d'); tap('#zoom'); z=q("document.querySelector('#zoom').textContent")
-    typ('#find','9001',True); return [z,q("location.hash")]
+    tap('#back2'); tap('a.keycard'); top(); shot('07_cabin'); tap('#fv'); return q("localStorage.getItem('bl_fav')")
+def lift():
+    tap('#lift'); shot('08_lift'); tap('#panel [data-f="15"]'); n=q("document.querySelectorAll('#panel .spot').length"); tap('#panel a[href="#deck-15"]'); top(); shot('09_deck2d'); return [n,q("location.hash")]
+def find():
+    tap('#zoom'); z=q("document.querySelector('#zoom').textContent"); typ('#find','9001',True); return [z,q("location.hash")]
 def three():
-    tap('#tabs a[href="#deck"]'); tap('#mode [data-m="3d"]',4); shot('06_deck3d'); return q("document.querySelector('#three').width>0")
+    req('POST',S+'/url',{'url':BASE+'#deck-3d'}); time.sleep(5); shot('10_deck3d'); return q("document.querySelector('#three').width>0")
 def lst():
-    tap('#tabs a[href="#deck"]'); tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('07_list'); return q("document.querySelectorAll('#ls .card').length")
-def guide():
-    tap('#tabs a[href="#home"]'); top(); shot('08_home_white'); tap('.tiles a[href="#guide"]'); shot('09_guide'); tap('#view a[href="#port-naha"]'); shot('10_port')
-    tap('#tabs a[href="#home"]'); tap('.tiles a[href="#guide"]'); tap('#view a[href="guide/prices.html"]',5); shot('11_prices'); t=q("document.title"); req('POST',S+'/back',{}); time.sleep(4); return t
+    tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('11_list'); return q("document.querySelectorAll('#ls .card').length")
+def white():
+    tap('#back2'); tap('#theme'); top(); shot('12_home_white'); return q("document.documentElement.dataset.theme")
+def trip():
+    tap('a[href="#trip"]'); top(); shot('13_trip'); tap('#ck input'); return q("localStorage.getItem('bl_done')")
 def calc():
-    tap('#tabs a[href="#home"]'); tap('.tiles a[href="#calc"]'); typ('[data-k="nights"]','5'); top(); shot('12_calc'); return q("document.querySelector('#sum').innerText")
-def check():
-    tap('#tabs a[href="#home"]'); tap('#ck input'); return q("localStorage.getItem('bl_done')")
+    tap('#back2'); tap('.pills a[href="#calc"]'); typ('[data-k="nights"]','5'); top(); shot('14_calc'); return q("document.querySelector('#sum').innerText")
+def port():
+    tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); shot('15_port'); return q("document.querySelector('#view h2').textContent")
+def doc():
+    tap('#back2'); tap('.pills a[href="guide/packing.html"]',5); shot('16_doc'); t=q("document.title"); req('POST',S+'/back',{}); time.sleep(4); return t
 def more():
-    tap('#tabs a[href="#more"]'); top(); shot('13_more'); return q("!!navigator.share")
+    tap('.pills a[href="#more"]'); top(); shot('17_more'); return q("!!navigator.share")
 def cache():
     return q("navigator.serviceWorker.controller?'sw':'no-sw'")
 def errors(): return q("window.__e||[]")
-for n,f in [('home',home),('cabin',cabin),('white',white),('deck',deck),('three',three),('list',lst),('guide',guide),('calc',calc),('check',check),('more',more),('cache',cache),('errors',errors)]:
+for n,f in [('home',home),('keypad',keypad),('eat',eat),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
     step(n,f)
