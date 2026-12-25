@@ -65,7 +65,7 @@ def three():
     out=[q("document.querySelector('#three').width>0"), q("document.querySelectorAll('.hot button').length")]
     for n,code in [('10b_myroom',"[...document.querySelectorAll('.spots button')].find(b=>b.textContent==='我的房間').click()"),('10c_cut11',"document.querySelector('#dk [data-d=\\\"11\\\"]').click()"),('10d_cut6',"document.querySelector('#dk [data-d=\\\"6\\\"]').click()")]:
         js(code+";document.querySelector('.sea3d').scrollIntoView()"); time.sleep(5); shot(n)
-    out.append(q("[!document.querySelector('[data-cam=whole]').hidden, document.querySelector('#info h3').textContent]"))
+    out.append(q("[!document.querySelector('[data-cam=whole]').classList.contains('on'), document.querySelector('#info h3').textContent]"))
     js("document.querySelector('[data-cam=whole]').click(); window.scrollTo(0,0)"); time.sleep(1); return out
 def lst():
     tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('11_list'); return q("document.querySelectorAll('#ls .card').length")
@@ -78,7 +78,9 @@ def calc():
 def port():
     tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); shot('15_port'); return q("document.querySelector('#view h2').textContent")
 def doc():
-    tap('#back2'); tap('.pills a[href="guide/packing.html"]',5); shot('16_doc'); t=q("document.title"); req('POST',S+'/back',{}); time.sleep(4); return t
+    tap('#back2'); tap('.pills a[href="#pack"]'); tap('#pk input'); shot('16_pack'); n=q("document.querySelector('.bags small').textContent"); tap('.bags [data-k="\u4e0d\u80fd\u5e36"]'); shot('16b_noboard')
+    tap('#back2'); tap('.pills a[href="#media"]',5); shot('16c_media'); v=q("[document.querySelectorAll('.vid').length, document.querySelectorAll('.vid img').length]")
+    tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); tap('#prev'); a=q("location.hash"); tap('#prev'); b=q("location.hash"); tap('#back2'); return [n,v,a,b]
 def more():
     tap('.pills a[href="#more"]'); top(); shot('17_more'); return q("!!navigator.share")
 def cache():
