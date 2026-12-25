@@ -6,16 +6,17 @@ d=json.loads(run('xcrun','simctl','list','devices','available','-j'))['devices']
 rt=sorted([k for k in d if '.iOS-' in k],key=lambda k:[int(x) for x in k.split('.iOS-')[1].split('-')])[-1]
 dev=next(x for x in d[rt] if x['name'].startswith('iPhone'))
 U=dev['udid']; R={'device':dev['name'],'ios':rt.split('.iOS-')[1].replace('-','.')}
-run('xcrun','simctl','boot',U); run('xcrun','simctl','bootstatus',U,'-b'); time.sleep(30)
+run('xcrun','simctl','boot',U); run('xcrun','simctl','bootstatus',U,'-b'); time.sleep(60)
+run('xcrun','simctl','openurl',U,BASE); time.sleep(45); run('xcrun','simctl','terminate',U,'com.apple.mobilesafari'); time.sleep(5)
 sp.Popen(['safaridriver','-p','4444']); time.sleep(3)
 def req(m,p,b=None):
     r=urllib.request.Request('http://localhost:4444'+p,None if b is None else json.dumps(b).encode(),{'Content-Type':'application/json'},method=m)
     try: return json.load(urllib.request.urlopen(r,timeout=180))['value']
     except urllib.error.HTTPError as e: raise RuntimeError(e.read().decode()[:300])
 cap={'capabilities':{'alwaysMatch':{'browserName':'safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceUDID':U}}}
-for i in range(4):
+for i in range(8):
     try: S='/session/'+req('POST','/session',cap)['sessionId']; break
-    except Exception as e: err=str(e); time.sleep(20)
+    except Exception as e: err=str(e); print('session retry',i,err[:150],flush=True); time.sleep(30)
 else: raise SystemExit(err)
 js=lambda s:req('POST',S+'/execute/sync',{'script':s,'args':[]})
 def el(css):
