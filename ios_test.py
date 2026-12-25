@@ -81,12 +81,16 @@ def doc():
     tap('#back2'); tap('.pills a[href="#pack"]'); tap('#pk input'); shot('16_pack'); n=q("document.querySelector('.bags small').textContent"); tap('.bags [data-k="\u4e0d\u80fd\u5e36"]'); shot('16b_noboard')
     tap('#back2'); tap('.pills a[href="#media"]',5); shot('16c_media'); v=q("[document.querySelectorAll('.vid').length, document.querySelectorAll('.vid img').length]")
     tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); tap('#prev'); a=q("location.hash"); tap('#prev'); b=q("location.hash"); tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#lost"]'); shot('18_lost'); l=q("document.querySelector('.turn')?.innerText"); tap('[data-f="stern"]'); shot('18b_lost_stern'); l2=q("document.querySelector('.turn')?.innerText"); tap('#back2'); return [n,v,a,b,l,l2]
+def today():
+    js("window.__now=window.__now||Date.now;Date.now=()=>new Date('2027-01-02T10:00:00+08:00').getTime();localStorage.setItem('bl_sail','0')"); tap('.pills a[href="#more"]'); tap('#back2'); top(); shot('19_today'); t=q("document.querySelector('.today').innerText")
+    tap('.today a[href="#taxi-miyako"]'); shot('19b_taxi'); tap('.drv'); shot('19c_card'); c=q("document.querySelector('.big-card').innerText"); tap('#say'); tap('#shut'); h=q("document.querySelector('.big-card').hidden")
+    js("Date.now=window.__now; localStorage.removeItem('bl_sail')"); tap('#back2'); return [t,c,h]
 def more():
     tap('.pills a[href="#more"]'); top(); shot('17_more'); return q("!!navigator.share")
 def cache():
     return q("navigator.serviceWorker.controller?'sw':'no-sw'")
 def errors(): return q("window.__e||[]")
-for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layout_route',layout_route),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
+for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layout_route',layout_route),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('today',today),('more',more),('cache',cache),('errors',errors)]:
     step(n,f)
 
 # rerun: previous job was not picked up by a runner
