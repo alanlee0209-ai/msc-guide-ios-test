@@ -41,6 +41,11 @@ def keypad():
     tap('a.keycard'); shot('02_keypad')
     for k in '11057': tap('.pad [data-n="%s"]'%k,0.5)
     time.sleep(2); top(); shot('03_home_room'); return q("[location.hash,localStorage.getItem('bl_room')]")
+def layout():
+    return q("(()=>{const R=e=>e.getBoundingClientRect(),hit=(a,b)=>a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5,bad=[];"
+             "for(const g of document.querySelectorAll('.gem')){const s=R(g.querySelector('svg')),r=document.createRange();for(const n of g.childNodes)if(n.nodeName!=='svg'){r.selectNodeContents(n);if(hit(s,r.getBoundingClientRect()))bad.push(n.textContent)}}"
+             "const L=R(document.querySelector('#lift'));for(const e of document.querySelectorAll('main a,main button,main input,main p'))if(hit(L,R(e)))bad.push('lift:'+e.textContent);"
+             "return [innerWidth,innerHeight,bad]})()")
 def eat():
     tap('a[href="#want-eat"]'); shot('04_eat'); n=q("document.querySelectorAll('.spot').length"); tap('.spot',3); shot('05_route'); return [n,q("[...document.querySelectorAll('.step b')].map(e=>e.textContent)")]
 def back():
@@ -70,5 +75,5 @@ def more():
 def cache():
     return q("navigator.serviceWorker.controller?'sw':'no-sw'")
 def errors(): return q("window.__e||[]")
-for n,f in [('home',home),('keypad',keypad),('eat',eat),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
+for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
     step(n,f)
