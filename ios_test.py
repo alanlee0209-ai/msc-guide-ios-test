@@ -21,8 +21,13 @@ js=lambda s:req('POST',S+'/execute/sync',{'script':s,'args':[]})
 def el(css):
     e=req('POST',S+'/element',{'using':'css selector','value':css}); return list(e.values())[0]
 def tap(css,w=1.5):
-    e=el(css); js("document.querySelector(%s).scrollIntoView({block:'center'})"%json.dumps(css)); time.sleep(.3)
+    q=json.dumps(css); e=el(css)
+    js("const n=document.querySelector(%s);n.scrollIntoView({block:'center'});window.__t=[];window.__n=n"%q); time.sleep(.5)
     req('POST',S+'/element/%s/click'%e,{}); time.sleep(w)
+    hit=js("if(!window.__t) return 'page-changed'; return __t.some(x=>x.on)?'ok':JSON.stringify({got:__t,rect:__n.getBoundingClientRect(),vh:[innerHeight,visualViewport.height,visualViewport.offsetTop]})")
+    if hit not in ('ok','page-changed'):
+        R.setdefault('missed',[]).append([css,hit]); print('MISSED',css,hit,flush=True); shot('miss_%d'%len(R['missed']))
+        js("window.__n.click()"); time.sleep(w)
 def typ(css,t):
     req('POST',S+'/element/%s/value'%el(css),{'text':t}); time.sleep(1)
 def shot(n): run('xcrun','simctl','io',U,'screenshot','shots/%s.png'%n)
@@ -33,6 +38,12 @@ def step(name,fn):
 
 def home():
     req('POST',S+'/url',{'url':BASE}); time.sleep(8); js("localStorage.clear();window.__e=[];addEventListener('error',e=>__e.push(e.message))"); shot('01_home')
+    js("for(const t of ['touchstart','click'])addEventListener(t,e=>{window.__t&&__t.push({t,el:e.target.tagName+'#'+e.target.id+' '+(e.target.textContent||'').slice(0,8),x:(e.touches?e.touches[0]:e).clientX|0,y:(e.touches?e.touches[0]:e).clientY|0,on:window.__n&&(__n===e.target||__n.contains(e.target))})},true)")
+    for i in range(2):
+        try: req('POST',S+'/element/%s/click'%el('header'),{})
+        except Exception as ex: print('dismiss',ex)
+        time.sleep(1.5)
+    shot('01b_home')
     return js("return document.querySelector('#view').innerText.slice(0,60)")
 def cabin():
     tap('#tabs a[href="#cabin"]'); tap('#no'); shot('02_keyboard'); typ('#no','11057'); v=js("return document.querySelector('#no').value"); tap('#go',2); shot('03_cabin')
