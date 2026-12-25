@@ -43,11 +43,12 @@ def cabin():
 def white():
     tap('#theme'); top(); shot('04_cabin_white'); return q("document.documentElement.dataset.theme")
 def deck():
-    tap('#tabs a[href="#deck"]'); shot('05_deck2d'); tap('#zoom'); typ('#find','9001',True); return q("document.querySelector('#zoom').textContent")
+    tap('#tabs a[href="#deck"]'); shot('05_deck2d'); tap('#zoom'); z=q("document.querySelector('#zoom').textContent")
+    typ('#find','9001',True); return [z,q("location.hash")]
 def three():
-    tap('#mode [data-m="3d"]',4); shot('06_deck3d'); return q("document.querySelector('#three').width>0")
+    tap('#tabs a[href="#deck"]'); tap('#mode [data-m="3d"]',4); shot('06_deck3d'); return q("document.querySelector('#three').width>0")
 def lst():
-    tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('07_list'); return q("document.querySelectorAll('#ls .card').length")
+    tap('#tabs a[href="#deck"]'); tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('07_list'); return q("document.querySelectorAll('#ls .card').length")
 def guide():
     tap('#tabs a[href="#home"]'); top(); shot('08_home_white'); tap('.tiles a[href="#guide"]'); shot('09_guide'); tap('#view a[href="#port-naha"]'); shot('10_port')
     tap('#tabs a[href="#home"]'); tap('.tiles a[href="#guide"]'); tap('#view a[href="guide/prices.html"]',5); shot('11_prices'); t=q("document.title"); req('POST',S+'/back',{}); time.sleep(4); return t
