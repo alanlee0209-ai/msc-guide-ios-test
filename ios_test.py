@@ -48,6 +48,10 @@ def layout():
              "return [innerWidth,innerHeight,bad]})()")
 def eat():
     tap('a[href="#want-eat"]'); shot('04_eat'); n=q("document.querySelectorAll('.spot').length"); tap('.spot',3); shot('05_route'); return [n,q("[...document.querySelectorAll('.step b')].map(e=>e.textContent)")]
+def layout_route():
+    return q("(()=>{const R=e=>e.getBoundingClientRect(),hit=(a,b)=>a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5,bad=[];"
+             "for(const f of ['#lift','#back2'])for(const e of document.querySelectorAll('main a,main button,main p,main .step'))if(hit(R(document.querySelector(f)),R(e)))bad.push(f+':'+e.textContent.slice(0,12));"
+             "return [location.hash,bad]})()")
 def back():
     tap('#back2'); tap('a[href="#go-room"]',3); shot('06_route_room'); return q("document.querySelector('h1.ask').textContent")
 def cabin():
@@ -75,5 +79,5 @@ def more():
 def cache():
     return q("navigator.serviceWorker.controller?'sw':'no-sw'")
 def errors(): return q("window.__e||[]")
-for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
+for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layout_route',layout_route),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
     step(n,f)
