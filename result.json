@@ -1,29 +1,66 @@
 {
  "device": "iPhone 17 Pro",
- "ios": "26.2",
+ "ios": "26.5",
  "home": [
-  null,
-  false
+  "a",
+  true
  ],
- "keypad": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "layout": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: null is not an object (evaluating 'e.getBoundingClientRect')\",\"stacktrace\":\"\"}}",
- "eat": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "layout_route": [
-  "",
+ "keypad": [
+  "#home",
+  "\"11057\""
+ ],
+ "layout": [
+  402,
+  714,
   []
  ],
- "back": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "cabin": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "lift": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "find": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "three": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: null is not an object (evaluating 'document.querySelector('#three').width')\",\"stacktrace\":\"\"}}",
- "list": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "white": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "trip": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "calc": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "port": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "doc": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "more": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "cache": "no-sw",
+ "eat": [
+  14,
+  [
+   "往船尾走到前段電梯",
+   "搭到 15 樓",
+   "出電梯往船尾走"
+  ]
+ ],
+ "layout_route": [
+  "#go-34",
+  []
+ ],
+ "back": "房間 11057",
+ "cabin": "[\"11057\"]",
+ "lift": [
+  6,
+  "#deck-15"
+ ],
+ "find": [
+  "縮小",
+  "#cabin-9001"
+ ],
+ "three": [
+  true,
+  9,
+  [
+   true,
+   "6 樓"
+  ]
+ ],
+ "list": 14,
+ "white": "b",
+ "trip": "{\"提早到基隆港辦理登船\":true}",
+ "calc": "郵輪服務費\tUSD 180\n合計\tUSD 180（約 NT$5,760）\n另有日本出境稅 ¥3,000／人（停靠日本航次）。\n",
+ "port": "那霸（沖繩）",
+ "doc": [
+  "已收 1／7",
+  [
+   19,
+   14
+  ],
+  "#guide",
+  "#home",
+  "11 樓出前段電梯\n往前走約 20 公尺\n房門在左手邊\n",
+  "11 樓出前段電梯\n往後走約 20 公尺\n房門在右手邊\n"
+ ],
+ "more": true,
+ "cache": "sw",
  "errors": []
 }
