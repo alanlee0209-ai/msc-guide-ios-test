@@ -81,3 +81,5 @@ def cache():
 def errors(): return q("window.__e||[]")
 for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layout_route',layout_route),('back',back),('cabin',cabin),('lift',lift),('find',find),('three',three),('list',lst),('white',white),('trip',trip),('calc',calc),('port',port),('doc',doc),('more',more),('cache',cache),('errors',errors)]:
     step(n,f)
+
+# rerun: previous job was not picked up by a runner
