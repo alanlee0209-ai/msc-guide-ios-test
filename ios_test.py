@@ -1,5 +1,5 @@
 import base64,json,subprocess as sp,time,urllib.request,os
-BASE='https://msc-bellissima-guide.alanlee0209.workers.dev/'
+BASE='https://msc-bellissima-guide.pages.dev/'
 os.makedirs('shots',exist_ok=True)
 def run(*a): return sp.run(a,capture_output=True,text=True).stdout
 d=json.loads(run('xcrun','simctl','list','devices','available','-j'))['devices']
@@ -80,7 +80,7 @@ def port():
 def doc():
     tap('#back2'); tap('.pills a[href="#pack"]'); tap('#pk input'); shot('16_pack'); n=q("document.querySelector('.bags small').textContent"); tap('.bags [data-k="\u4e0d\u80fd\u5e36"]'); shot('16b_noboard')
     tap('#back2'); tap('.pills a[href="#media"]',5); shot('16c_media'); v=q("[document.querySelectorAll('.vid').length, document.querySelectorAll('.vid img').length]")
-    tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); tap('#prev'); a=q("location.hash"); tap('#prev'); b=q("location.hash"); tap('#back2'); return [n,v,a,b]
+    tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#port-naha"]'); tap('#prev'); a=q("location.hash"); tap('#prev'); b=q("location.hash"); tap('#back2'); tap('.pills a[href="#guide"]'); tap('#view a[href="#lost"]'); shot('18_lost'); l=q("document.querySelector('.turn')?.innerText"); tap('[data-f="stern"]'); shot('18b_lost_stern'); l2=q("document.querySelector('.turn')?.innerText"); tap('#back2'); return [n,v,a,b,l,l2]
 def more():
     tap('.pills a[href="#more"]'); top(); shot('17_more'); return q("!!navigator.share")
 def cache():
