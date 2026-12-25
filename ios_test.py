@@ -60,8 +60,8 @@ def three():
     shot('05_deck3d'); return a!=js(png)
 def lst(): tap('#mode [data-m="list"]'); tap('#vc [data-c="dine"]'); shot('06_list'); return js("return document.querySelectorAll('#ls .card').length")
 def guide():
-    tap('#tabs a[href="#guide"]'); shot('07_guide'); tap('#view a[href="#port-naha"]'); shot('08_port')
-    tap('#tabs a[href="#guide"]'); tap('#view a[href="guide/prices.html"]',4); shot('09_prices'); t=js("return document.title"); req('POST',S+'/back',{}); time.sleep(3); return t
+    tap('#tabs a[href="#home"]'); tap('.tiles a[href="#guide"]'); shot('07_guide'); tap('#view a[href="#port-naha"]'); shot('08_port')
+    tap('#tabs a[href="#home"]'); tap('.tiles a[href="#guide"]'); tap('#view a[href="guide/prices.html"]',4); shot('09_prices'); t=js("return document.title"); req('POST',S+'/back',{}); time.sleep(3); return t
 def calc():
     tap('#view a[href="#calc"]'); e=el('[data-k="nights"]'); req('POST',S+'/element/%s/clear'%e,{}); typ('[data-k="nights"]','5'); shot('10_calc')
     return js("return document.querySelector('#sum').innerText")
@@ -69,9 +69,14 @@ def check():
     tap('#tabs a[href="#home"]'); tap('#ck input'); return js("return localStorage.getItem('bl_done')")
 def offline():
     return js("return navigator.serviceWorker.controller?'sw':'no-sw'")+' '+str(req('POST',S+'/execute/async',{'script':"const cb=arguments[0];caches.keys().then(async k=>cb(k.length?(await (await caches.open(k[0])).keys()).length:0))",'args':[]}))
+def themes():
+    tap('#tabs a[href="#home"]'); out=[]
+    for n in ('night','white'):
+        tap('#theme',2); out.append(js("return document.documentElement.dataset.theme+':'+localStorage.getItem('bl_theme')")); shot('13_theme_'+n)
+    return out
 def errors(): return js("return window.__e||[]")
 def share():
     tap('#tabs a[href="#more"]'); shot('11_more'); has=js("return !!navigator.share"); tap('#sh',4); shot('12_share'); return has
-for n,f in [('home',home),('cabin',cabin),('fav',fav),('deck',deck),('three',three),('list',lst),('guide',guide),('calc',calc),('check',check),('cache',offline),('errors',errors),('share',share)]:
+for n,f in [('home',home),('cabin',cabin),('fav',fav),('deck',deck),('three',three),('list',lst),('guide',guide),('calc',calc),('check',check),('themes',themes),('cache',offline),('errors',errors),('share',share)]:
     step(n,f)
 json.dump(R,open('result.json','w'),ensure_ascii=False,indent=1)
