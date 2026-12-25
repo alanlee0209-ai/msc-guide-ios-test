@@ -1,20 +1,40 @@
 {
  "device": "iPhone 17 Pro",
  "ios": "26.2",
- "home": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "cabin": [
-  "#cabin-11057",
-  "[\"11057\"]",
-  "\n11 樓 船頭段\n船頭\n船尾\n11057　Fantastica 陽台房\n樓層\n"
+ "home": [
+  "a",
+  true
  ],
+ "keypad": [
+  "#home",
+  "\"11057\""
+ ],
+ "eat": [
+  14,
+  [
+   "往船尾走到前段電梯",
+   "搭到 15 樓",
+   "出電梯往船尾走"
+  ]
+ ],
+ "back": "房間 11057",
+ "cabin": "[\"11057\"]",
+ "lift": [
+  6,
+  "#deck-15"
+ ],
+ "find": [
+  "縮小",
+  "#cabin-9001"
+ ],
+ "three": true,
+ "list": 14,
  "white": "b",
- "deck": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "three": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "list": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "guide": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "calc": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "check": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
- "more": "FAIL: {\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: missing\",\"stacktrace\":\"\"}}",
+ "trip": "{\"護照效期自登船日起至少 6 個月\":true}",
+ "calc": "郵輪服務費\tUSD 180\n合計\tUSD 180（約 NT$5,760）\n另有日本出境稅 ¥3,000／人（停靠日本航次）。\n",
+ "port": "那霸（沖繩）",
+ "doc": "郵輪行李與行前清單｜MSC榮耀號攻略・嘉宸旅遊網",
+ "more": true,
  "cache": "sw",
  "errors": []
 }
