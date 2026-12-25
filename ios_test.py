@@ -105,3 +105,5 @@ for n,f in [('home',home),('keypad',keypad),('layout',layout),('eat',eat),('layo
 
 # 任何一步失敗就讓整次執行失敗，避免被當成通過
 if not R.get("home",[None])[0] or any(str(v).startswith("FAIL") for v in R.values()): raise SystemExit(1)
+
+# rerun: today-mode run found no runner
