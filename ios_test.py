@@ -24,7 +24,9 @@ def el(css):
 def tap(css,w=1.5):
     q=json.dumps(css); e=el(css)
     js("const n=document.querySelector(%s);n.scrollIntoView({block:'center'});window.__t=[];window.__n=n"%q); time.sleep(.5)
-    req('POST',S+'/element/%s/click'%e,{}); time.sleep(w)
+    r=js("const r=window.__n.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]")
+    req('POST',S+'/actions',{'actions':[{'type':'pointer','id':'t','parameters':{'pointerType':'touch'},'actions':[
+      {'type':'pointerMove','duration':0,'x':int(r[0]),'y':int(r[1])},{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}]}]}); time.sleep(w)
     hit=js("if(!window.__t) return 'page-changed'; return __t.some(x=>x.on)?'ok':JSON.stringify({got:__t,rect:__n.getBoundingClientRect(),vh:[innerHeight,visualViewport.height,visualViewport.offsetTop]})")
     if hit not in ('ok','page-changed'):
         R.setdefault('missed',[]).append([css,hit]); print('MISSED',css,hit,flush=True); shot('miss_%d'%len(R['missed']))
